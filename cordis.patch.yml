@@ -1,0 +1,3 @@
+- insert:
+    - id: hide-empty-workspaces
+      name: '@local/dsh-hide-empty-workspaces'

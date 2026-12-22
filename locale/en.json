@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Hide empty workspaces",
+    "description": "Hides sidebar workspaces that have no visible sessions after filtering, while keeping the top N sorted workspaces visible (default N = 1). Follows the hide/show/only archived filter and preserves ancestors with visible nested workspaces in tree mode. Configure the toggle and N under Plugins > Hide empty workspaces."
+  }
+}
