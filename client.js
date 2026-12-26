@@ -326,10 +326,12 @@ window.__ModuleLoader__.load({
     }
 
     function owningParentFolder(targetPath, parentPaths) {
+      if (typeof targetPath !== 'string' || targetPath.length === 0) return undefined;
       const child = folderPath(targetPath);
       let owner;
       let bestLen = -1;
       for (const candidate of parentPaths) {
+        if (typeof candidate !== 'string' || candidate.length === 0) continue;
         const root = folderPath(candidate);
         if (root.length > bestLen && child !== root && child.startsWith(root + '/')) {
           owner = candidate;
@@ -346,7 +348,11 @@ window.__ModuleLoader__.load({
      */
     function buildTreeOrder(items) {
       const idByPath = new Map();
-      for (const ws of items) idByPath.set(ws.path, ws.workspaceId);
+      for (const ws of items) {
+        if (typeof ws.path === 'string' && ws.path.length > 0) {
+          idByPath.set(ws.path, ws.workspaceId);
+        }
+      }
       const allPaths = Array.from(idByPath.keys());
       const parentOf = new Map();
       const childrenOf = new Map();
